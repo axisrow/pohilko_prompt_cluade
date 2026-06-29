@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Golden Lion Chocolate | Имперский шоколад</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <!-- TODO: для церковнославянской латиницы подключить шрифт Ponomar Unicode через @font-face,
+         иначе у пользователей без установленного шрифта латиница не будет церковнославянской.
+         Скачать: https://www.ponomar.net/fonts.html -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1A0D06;
+            color: #F5E6D3;
+            font-family: 'Lora', 'Times New Roman', serif;
+            line-height: 1.5;
+        }
+
+        .slavic-latin {
+            font-family: 'Ponomar Unicode', 'Paratype Russicon', 'Great Vibes', 'Cormorant Garamond', serif;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .ogogo {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 0 0 8px #D4AF37, 0 0 20px rgba(212, 175, 55, 0.5);
+            display: inline-block;
+            transform: rotate(-5deg);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; text-shadow: 0 0 5px #D4AF37; }
+            100% { opacity: 1; text-shadow: 0 0 20px #FFD700, 0 0 30px #D4AF37; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin: 4rem 0;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            background: rgba(26, 13, 6, 0.85);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,215,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path fill="none" stroke="%23D4AF37" stroke-width="1.5" d="M20,20 L180,20 L180,180 L20,180 Z M30,30 L170,30 L170,170 L30,170 Z" stroke-dasharray="4 4"/><circle cx="40" cy="40" r="8" fill="%23D4AF37" opacity="0.3"/><circle cx="160" cy="40" r="8" fill="%23D4AF37" opacity="0.3"/><circle cx="40" cy="160" r="8" fill="%23D4AF37" opacity="0.3"/><circle cx="160" cy="160" r="8" fill="%23D4AF37" opacity="0.3"/></svg>');
+            background-repeat: repeat;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            border-left: 6px solid #D4AF37;
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: "⸻";
+            color: #D4AF37;
+            position: absolute;
+            bottom: -15px;
+            left: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .gold-text {
+            color: #D4AF37;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            background: linear-gradient(135deg, #C5A028 0%, #FFDF73 50%, #C5A028 100%);
+            color: #1A0D06;
+            padding: 12px 32px;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: bold;
+            font-size: 1.3rem;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 1px solid #FFD700;
+        }
+
+        .btn-gold:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #FFDF73 0%, #C5A028 100%);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+        }
+
+        .two-columns {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .gold-frame {
+            border: 2px solid #D4AF37;
+            padding: 1.5rem;
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+            margin: 1rem 0;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 2px solid #D4AF37;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px gold;
+        }
+
+        .asset-img {
+            width: 100%;
+            min-height: 200px;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            border-radius: 15px;
+            border: 2px solid #D4AF37;
+            background: #1A0D06;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .asset-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px gold;
+        }
+
+        .asset-wide {
+            max-width: 80%;
+            margin: 20px auto 0;
+            border-color: gold;
+        }
+
+        .asset-short {
+            min-height: 120px;
+        }
+
+        .asset-round {
+            border-radius: 50%;
+            aspect-ratio: 1 / 1;
+            min-height: 0;
+            border-width: 4px;
+        }
+
+        .asset-tall {
+            min-height: 260px;
+            aspect-ratio: 3 / 4;
+        }
+
+        .section-bg-time {
+            background-image:
+                linear-gradient(rgba(26,13,6,0.78), rgba(26,13,6,0.88)),
+                url('assets/img/bg-time-ingredient.jpg') !important;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .section-bg-degustation {
+            background-image:
+                linear-gradient(rgba(26,13,6,0.76), rgba(26,13,6,0.88)),
+                url('assets/img/bg-degustation.jpg') !important;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .section-bg-crest {
+            background-image:
+                radial-gradient(circle at center, rgba(26,13,6,0.50) 0%, rgba(26,13,6,0.91) 72%),
+                url('assets/img/crest-emblem.jpg') !important;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 2px solid #D4AF37;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            section { padding: 1.5rem; }
+            .ogogo { font-size: 2rem; }
+            .slavic-latin[style*="font-size: 5rem"] { font-size: 2.5rem !important; }
+            .asset-wide { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Слайд 1: Титул -->
+    <section style="text-align: center; background: linear-gradient(135deg, #2C1A10 0%, #1A0D06 100%);">
+        <div class="slavic-latin" style="font-size: 5rem;">GOLDEN LION CHOCOLATE</div>
+        <p style="font-size: 1.8rem; font-style: italic;">Скульптура в золоте</p>
+        <p style="font-size: 1.2rem; letter-spacing: 3px;">Шоколад как коллекционный объект</p>
+        <div class="ogogo" style="margin: 20px 0;">ОГОГО!</div>
+        <p><em>Не фабрика. Лаборатория вкуса и стиля</em></p>
+        <img class="asset-img asset-wide" src="assets/img/hero-golden-lion-art.jpg" alt="Golden Lion Chocolate как коллекционный шоколадный арт-объект">
+    </section>
+
+    <!-- Слайд 2: Леневы и Абрикосовы -->
+    <section>
+        <h2>От Леневых до Абрикосовых — через века к <span class="slavic-latin">GOLDEN LION</span></h2>
+        <div class="two-columns">
+            <div class="col gold-frame">
+                <h3>Фабрика Леневых (1843)</h3>
+                <p>Первый русский шоколад для императорского двора. Европейские технологии, русская душа.</p>
+                <img class="asset-img" src="assets/img/lenev-factory-ad.jpg" alt="Стилизованная реклама шоколадной фабрики XIX века">
+            </div>
+            <div class="col gold-frame">
+                <h3>Товарищество Абрикосовых</h3>
+                <p>«Золотая серия» конфет. Поставщики двора Его Императорского Величества.</p>
+                <img class="asset-img" src="assets/img/abrikosov-label.jpg" alt="Историческая шоколадная этикетка в имперском стиле">
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <span class="slavic-latin" style="font-size: 2rem;">GOLDEN LION CHOCOLATE</span>
+            <p>— наследник лучших традиций XIX века</p>
+        </div>
+    </section>
+
+    <!-- Слайд 3: Театр Буданкова -->
+    <section>
+        <h2>Где придуман <span class="slavic-latin">GOLDEN LION CHOCOLATE</span>?</h2>
+        <div class="two-columns">
+            <div class="col">
+                <p>🎭 <strong>Театр им. О.О. Буданкова</strong></p>
+                <ul>
+                    <li>Здесь идея соединить барокко и классицизм в шоколаде</li>
+                    <li>Шоколадная скульптура как театральное действо</li>
+                    <li>Европейские мастера XIX века + русская душа</li>
+                </ul>
+                <div class="ogogo">ОГОГО!</div>
+            </div>
+            <div class="col">
+                <img class="asset-img" src="assets/img/gold-chocolate-closeup.jpg" alt="Шоколад с пищевым золотом крупным планом">
+                <p class="gold-text" style="margin-top: 10px;">«Шоколад покрывает настоящее пищевое золото 24 карата в традициях стилистики XIX века»</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 4: Время – главный ингредиент -->
+    <section class="section-bg-time">
+        <h2>Время — главный ингредиент</h2>
+        <p style="font-size: 1.8rem; font-weight: bold; text-align: center;">Массовое производство его не допускает.</p>
+        <p style="font-size: 1.4rem; text-align: center;">Мы создаём <strong>скульптуры в золоте</strong> – каждую деталь вручную, как ювелиры XIX века.</p>
+        <div style="text-align: center; margin: 20px 0;">
+            <span class="slavic-latin">GOLDEN LION CHOCOLATE</span>
+        </div>
+    </section>
+
+    <!-- Слайд 5: SCULPTED IN GOLD -->
+    <section>
+        <h2>SCULPTED IN GOLD — как представляют Петра Первого в Версале</h2>
+        <div class="two-columns">
+            <div class="col">
+                <ul>
+                    <li>🦁 Каждая плитка — collectible object</li>
+                    <li>✋ Ручная работа. Контроль каждого миллиметра</li>
+                    <li>👑 Использование <strong>24K gold</strong> – как у ювелиров и часовщиков</li>
+                </ul>
+                <a href="#" class="btn-gold">ЗАКАЗАТЬ СКУЛЬПТУРУ</a>
+            </div>
+            <div class="col">
+                <img class="asset-img" style="margin-bottom: 10px;" src="assets/img/sculpted-in-gold.jpg" alt="Шоколадная скульптура с золотым декором">
+                <img class="asset-img asset-short" src="assets/img/request-piece-detail.jpg" alt="Деталь заказного шоколадного арт-объекта">
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 6: Органолептика -->
+    <section class="section-bg-degustation">
+        <h2>Dégustation à la Russe</h2>
+        <div class="two-columns">
+            <div class="col">🍫 Насыщенный аромат — как в фабричных альбомах Леневых</div>
+            <div class="col">🍫 Особая текстура — рецепты Абрикосовых, обновлённые золотом</div>
+            <div class="col">🍫 Деликатная мягкость и глубина вкуса — для балов и приёмов</div>
+        </div>
+        <div class="gold-frame" style="text-align: center;">
+            «Элегантный шоколад создаёт атмосферу заботы и любви. Привлекает внимание. Отличный подарок на День влюбленных»
+        </div>
+    </section>
+
+    <!-- Слайд 7: Ресторан Анна -->
+    <section>
+        <h2>Погружение в эпоху расцвета империй</h2>
+        <div class="two-columns">
+            <div class="col">
+                <p>🇫🇷 <strong>Ресторан «Анна»</strong><br>Большая Дмитровка, 10, стр. 4</p>
+                <ul>
+                    <li>Французские блюда, аристократические обеды</li>
+                    <li>Шеф-повар создал подложку из сливок, ванили и крем-чиза</li>
+                </ul>
+                <p>🍫 <span class="slavic-latin">Golden Lion Chocolate</span> с пищевым золотом – на этой подложке</p>
+                <p class="gold-text">«Приходите и почувствуйте вкус истории»</p>
+            </div>
+            <div class="col">
+                <img class="asset-img asset-round" src="assets/img/golden-combination-round.jpg" alt="Золотой шоколад на ресторанной подложке">
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 8: Творческое объединение -->
+    <section>
+        <h2>Не фабрика — лаборатория. Молодые таланты</h2>
+        <p>Как Леневы и Абрикосовы начинали с малых мастерских, мы создаём новый взгляд на традиции и передаём их новому поколению.</p>
+        <div class="gold-frame">
+            <span class="slavic-latin">GOLDEN LION CHOCOLATE</span> — студийная атмосфера для настоящих шедевров.
+        </div>
+        <div class="ogogo">ОГОГО! Обязательно хранить традиции</div>
+        <img class="asset-img" style="margin-top: 20px;" src="assets/img/traditions-studio.jpg" alt="Студийная мастерская шоколадных традиций">
+    </section>
+
+    <!-- Слайд 9: Волонтёры и награды -->
+    <section>
+        <h2>30 лет центру волонтёров</h2>
+        <p><strong>Лариса Сергеевна Каштэлян</strong> — Премия «Сердце мира» (Рим). Живёт в Швейцарии, но её ученики продолжают дело.</p>
+        <p>👑 Руководитель творческих проектов благодарит: приёмную маму Светлану Похилько, фонды «Жизнь в движении», «Хочу ходить» и всю команду <span class="slavic-latin">GOLDEN LION CHOCOLATE</span>.</p>
+        <div class="gallery">
+            <img src="assets/img/volunteer-awards-stars.jpg" alt="Наградная сцена с золотыми звездами">
+        </div>
+    </section>
+
+    <!-- Слайд 10: Галерея -->
+    <section>
+        <h2>Золотая коллекция</h2>
+        <div class="gallery">
+            <img src="assets/img/gallery-gold-chocolate.jpg" alt="Золотой шоколад в премиальной галерее">
+            <img src="assets/img/gallery-composition.jpg" alt="Композиция шоколада с золотом и ингредиентами">
+            <img src="assets/img/gallery-goldin-lion.jpg" alt="Золотой лев как шоколадный арт-объект">
+            <img src="assets/img/gallery-golden-lion.jpg" alt="Golden Lion Chocolate в барочной подаче">
+            <img src="assets/img/gallery-hilltop-tea.jpg" alt="Чайная пара к золотому шоколаду">
+        </div>
+        <p class="gold-text" style="text-align: center;">«ОГОГО! Даже чайная церемония достойна императора»</p>
+    </section>
+
+    <!-- Слайд 11: Чай + Петр I -->
+    <section>
+        <h2>Hilltop Tea — для <span class="slavic-latin">GOLDEN LION CHOCOLATE</span></h2>
+        <div class="two-columns">
+            <div class="col">Цейлонский чай с морингой — как пили в петербургских салонах. Аристократическая традиция — чаепитие с золотым шоколадом.</div>
+            <div class="col">
+                <img class="asset-img" src="assets/img/hilltop-tea-bowling.jpg" alt="Цейлонский чай с морингой и золотым шоколадом">
+            </div>
+        </div>
+        <div class="ogogo">Идеальное дополнение к барочным приёмам</div>
+    </section>
+
+    <!-- Слайд 12: Заказ и контакты -->
+    <section style="text-align: center;">
+        <h2>Заказывайте себе и близким в подарок на любой праздник!</h2>
+        <p style="font-size: 1.4rem;">Арт-шеф-шоколатье <span class="slavic-latin">GOLDEN LION CHOCOLATE</span> лично превратит их в настоящие золотые произведения искусства</p>
+        <a href="#" class="btn-gold">ЗАПРОСИТЬ РАБОТУ</a>
+        <div style="margin-top: 2rem;">
+            <p>📱 Instagram: <strong>@golden_lion_chocolate</strong></p>
+            <p>🌐 Сайт: <strong>axisrow.github.io/pohilko/</strong></p>
+            <!-- TODO: НЕ публиковать логин/пароль на странице — удалено из соображений безопасности.
+                 Любой посетитель видит исходный код. Храните учётные данные отдельно. -->
+        </div>
+    </section>
+
+    <!-- Слайд 13: Барокко и классицизм -->
+    <section>
+        <h2>Как за рубежом представляют Петра Первого</h2>
+        <div class="two-columns">
+            <div class="col gold-frame">
+                <h3>Барокко</h3>
+                <p>Пышность, золото, театральность. Наш шоколад — как ассамблеи Петра.</p>
+                <img class="asset-img asset-tall" src="assets/img/peter-baroque-portrait.jpg" alt="Барочный портрет императора в европейской традиции">
+            </div>
+            <div class="col gold-frame">
+                <h3>Классицизм</h3>
+                <p>Строгость форм, античные мотивы. Как дворец в Петергофе.</p>
+                <img class="asset-img asset-tall" src="assets/img/peterhof-classicism.jpg" alt="Петергоф и классическая имперская архитектура">
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <span class="slavic-latin" style="font-size: 2rem;">GOLDEN LION CHOCOLATE</span>
+        </div>
+    </section>
+
+    <!-- Слайд 14: Финал -->
+    <section class="section-bg-crest" style="text-align: center;">
+        <h1 class="slavic-latin" style="font-size: 5rem;">GOLDEN LION</h1>
+        <p style="font-size: 1.8rem;">Шоколад, достойный императорского двора</p>
+        <div class="ogogo" style="margin: 20px 0;">ОГОГО!</div>
+        <p>«Следуйте за львом – и вы найдёте вкус истории»</p>
+        <p class="gold-text"><span class="slavic-latin">GOLDEN LION CHOCOLATE</span> — наследник Леневых и Абрикосовых</p>
+    </section>
+
+    <footer>
+        © 2025 Golden Lion Chocolate. Все права защищены. Имперская традиция вкуса.
+    </footer>
+</div>
+
+<script>
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    sections.forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(20px)';
+        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(section);
+    });
+</script>
+</body>
+</html>
